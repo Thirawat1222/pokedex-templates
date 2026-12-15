@@ -40,7 +40,13 @@ def home():
         title='Pokedex Home Page',
         pokedex=pokedex
     )
-
+@app.route('/pokemon/new')
+def pokemon_new():
+    return render_template(
+        'new_pokemon.html',
+        title='New Pokemon Page',
+        pokedex=pokedex
+    )
 
 @app.route('/about')
 def about():
