@@ -1,3 +1,4 @@
+
 {% extends 'layout.html' %}
 
 {% block title %}{{title}}{% endblock %}
@@ -6,7 +7,14 @@
 <div class="container mt-3">
     <h1>{{title}}</h1>
     <hr>
-    <table calss="table mt-3">
+    <div class="row mt-3">
+        <div class="col"></div>
+        <div class="col">
+            <a href = "#" class = "btn btn-outline-success ">Add Pokemon</a>
+        </div>
+
+    </div>
+    <table class="table mt-3 table-hover">
         <thead>
             <tr>
                 <th>#</th>
@@ -14,17 +22,20 @@
                 <th>Action</th>
             </tr>
         </thead>
+
         <tbody>
-            {% for pokemon in pokemons %}
+            {% for pokemon in pokedex %}
             <tr>
-                <td>{{pokemon.code}}</td>
-                <td>{{pokemon.name}}</td>
-                <td><a href="/pokemon/{{pokemon.code}}" class="btn btn-primary">View Details</a></td>
+                <td>{{ pokemon.code }}</td>
+                <td>{{ pokemon.name }}</td>
+                <td>
+                    <button class="btn btn-outline-success">
+                        View
+                    </button>
+                </td>
             </tr>
-            {%endfor%}
+            {% endfor %}
         </tbody>
-
-
     </table>
 
 </div>
