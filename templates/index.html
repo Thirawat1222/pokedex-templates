@@ -1,0 +1,31 @@
+{% extends 'layout.html' %}
+
+{% block title %}{{title}}{% endblock %}
+
+{% block content %}
+<div class="container mt-3">
+    <h1>{{title}}</h1>
+    <hr>
+    <table calss="table mt-3">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Pokemon name</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for pokemon in pokemons %}
+            <tr>
+                <td>{{pokemon.code}}</td>
+                <td>{{pokemon.name}}</td>
+                <td><a href="/pokemon/{{pokemon.code}}" class="btn btn-primary">View Details</a></td>
+            </tr>
+            {%endfor%}
+        </tbody>
+
+
+    </table>
+
+</div>
+{% endblock %}
